@@ -93,4 +93,41 @@ class Appointment(models.Model):
         ordering = ['appointment_date']
 
     def __str__(self):
+
+
         return f"{self.doctor} - {self.patient} - {self.appointment_date}"
+
+
+
+#redefenir fonction clean pour valider la date du rendez-vous   
+def clean(self):    
+    # Vérifier si la date du rendez-vous est dans le futur
+    # Si la date est dans le futur, on ne fait rien
+    # Sinon, on lève une exception
+    modifier_date = self_state.adding or (Appointment.objects.filter(pk=self.pk,appointment_date=self.appointment_date).exists() )
+
+    # Nouveau rendez-vous
+    
+    if self.appointment_date <= timezone.now():
+            raise ValidationError({
+                'appointment_date':
+                "La date du rendez-vous doit être future."
+            })
+
+    # Rendez-vous existant
+    #what is the pk ? The pk (primary key) is the unique identifier for each instance of the model.
+   # else:
+       # old = Appointment.objects.filter(pk=self.pk).first()
+
+      #  if old and old.appointment_date != self.appointment_date:
+          #  if self.appointment_date <= timezone.now():
+             #   raise ValidationError({
+           #         'appointment_date':
+           #         "La nouvelle date doit être future."
+           #     })    
+
+            #redifinition 
+
+
+def _str__(self): 
+    return f"{self.reason} {self.doctor} - {self.patient} - {self.appointment_date}"
