@@ -15,7 +15,13 @@
     </head>
     <body>
     {% include "navbar.html" %}
-        <h1>List of Patients</h1>
+        <h1>List of Patients
+            weelcome {% if user.is_authenticated %} {{ user.username }} {% endif %}
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+         
+        </h1>
         <table>
             <thead>
                 <tr>
