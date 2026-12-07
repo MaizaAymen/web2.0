@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Delete Appointment</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    {% include "navbar.html" %}
+    <h1>Delete Appointment</h1>
+    <p>Are you sure you want to delete the appointment for {{ object.patient.first_name }} {{ object.patient.last_name }} on {{ object.appointment_date }}?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirm Delete</button>
+        <a href="{% url 'mesrendezvous' object.patient.id %}">Cancel</a>
+    </form>
+</body>
+</html>
